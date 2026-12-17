@@ -1,4 +1,4 @@
-{% set version = "2.12.3" %}
+{% set version = "2.12.4" %}
 
 package:
   name: icub-main-split
@@ -6,12 +6,12 @@ package:
 
 source:
   - url: https://github.com/robotology/icub-main/archive/refs/tags/v{{ version }}.tar.gz
-    sha256: 8aa8369434561ec145e7421a8cfa9864b09414b47e5ab3dc858bd0f0966fd82e
+    sha256: 84f39c2fe3fac36fcabba22b0e9dd40f4bf9a6cc98eefc2657bc3da1d855fc00
     patches:
       - 1083.patch
 
 build:
-  number: 2
+  number: 0
   skip: true  # [osx]
 
 outputs:
