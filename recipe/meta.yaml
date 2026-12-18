@@ -7,8 +7,6 @@ package:
 source:
   - url: https://github.com/robotology/icub-main/archive/refs/tags/v{{ version }}.tar.gz
     sha256: 84f39c2fe3fac36fcabba22b0e9dd40f4bf9a6cc98eefc2657bc3da1d855fc00
-    patches:
-      - 1083.patch
 
 build:
   number: 0
@@ -50,7 +48,8 @@ outputs:
         - libdc1394  # [not win]
         - freeglut  # [not osx]
         - libglu  # [linux]
-        - libyarp >=3.12.3
+        # Use the same YARP variant in the C++ and Python outputs.
+        - libyarp
         - libicub-firmware-shared >=1.46.0
         - libgl-devel  # [linux]
       run:
