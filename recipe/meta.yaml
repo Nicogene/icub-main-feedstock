@@ -1,4 +1,4 @@
-{% set version = "2.12.3" %}
+{% set version = "2.12.4" %}
 
 package:
   name: icub-main-split
@@ -6,12 +6,10 @@ package:
 
 source:
   - url: https://github.com/robotology/icub-main/archive/refs/tags/v{{ version }}.tar.gz
-    sha256: 8aa8369434561ec145e7421a8cfa9864b09414b47e5ab3dc858bd0f0966fd82e
-    patches:
-      - 1083.patch
+    sha256: 84f39c2fe3fac36fcabba22b0e9dd40f4bf9a6cc98eefc2657bc3da1d855fc00
 
 build:
-  number: 2
+  number: 0
   skip: true  # [osx]
 
 outputs:
@@ -50,7 +48,8 @@ outputs:
         - libdc1394  # [not win]
         - freeglut  # [not osx]
         - libglu  # [linux]
-        - libyarp >=3.12.3
+        # Use the same YARP variant in the C++ and Python outputs.
+        - libyarp
         - libicub-firmware-shared >=1.46.0
         - libgl-devel  # [linux]
       run:
